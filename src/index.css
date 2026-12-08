@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@media (max-height: 700px) {
+    .text-invite-title {
+        font-size: 40px !important;
+    }
+    .text-invite{
+        font-size: 10px !important;
+    }
+    .gap-invite{
+        gap: 12px !important;
+    }
+}
+
+.text-invite-title {
+font-size: 52px;
+}
+.text-invite{
+    font-size: 14px;
+}
+.gap-invite{
+    gap: 23px;
+}
+
+/* src/styles.css */
+@font-face {
+    font-family: 'Poppins Custom';
+    src: local('Poppins-Regular'), url('/fonts/Poppins-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  @font-face {
+    font-family: 'Higuen Custom';
+    src: local('Higuen-Serif'), url('/fonts/Higuen-Serif.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+  }
+
+.font-higuen{
+    font-family: 'Higuen Custom';
+    font-weight: 200;
+}
+
+.font-arabic{
+    font-family: 'Amiri', 'Traditional Arabic', serif;
+}
+
+*{
+    font-family: 'Poppins Custom';
+    scroll-behavior: smooth;
+}
+
+.main-container{
+    scroll-snap-type: y mandatory;
+}
+
+.snap-section{
+    scroll-snap-align: end;
+}
