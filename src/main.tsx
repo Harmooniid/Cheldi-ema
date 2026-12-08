@@ -8,7 +8,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <BrowserRouter>
       <Routes>
-        <Route path="/:bride?/:slug?" element={<App />}></Route>
+        <Route path="/:slug?" element={<App />}></Route>
         <Route path="/" element={<App />}></Route>
       </Routes>
     </BrowserRouter>

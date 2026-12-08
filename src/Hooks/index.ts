@@ -24,7 +24,7 @@ export interface ITimeLeft {
 }
 
 const useCustom = () => {
-  const {slug, bride} = useParams()
+  const {slug} = useParams()
   const initialTimeLeft: ITimeLeft = {
     days: 0,
     hours: 0,
@@ -43,11 +43,7 @@ const useCustom = () => {
   const audioRef = useRef<HTMLAudioElement>(null)
   const buttonPlay = useRef<HTMLButtonElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
-  const brideName = "cheldi-ema"
-
-  const isValid = useMemo(() => {
-    return bride === brideName
-  }, [bride])
+  const isValid = true
 
   const onPLay = () => {
     setIsPlayed(!audioRef.current?.paused)
