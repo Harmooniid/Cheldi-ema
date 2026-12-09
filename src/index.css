@@ -60,3 +60,12 @@ font-size: 52px;
 .snap-section{
     scroll-snap-align: end;
 }
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}

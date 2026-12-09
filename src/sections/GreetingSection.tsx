@@ -22,7 +22,7 @@ const GreetingSection = () => {
             <img src={womenIllustration} alt="" />
             <div className="-mt-12">
               <h1 className="font-higuen text-[26px]">Ng. Ema Nurhamidah</h1>
-              <h2 className="text-[9px]">Putri Bungsu dari 2 bersaudara <br /> Keluarga Bp. Saji</h2>
+              <h2 className="text-[9px]">Putri Bungsu dari 2 bersaudara <br /> Keluarga Bp. Saji <br /> & Ibu Oneng</h2>
             </div>
           </div>
         </div>

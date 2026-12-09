@@ -15,10 +15,8 @@ const HeroSection: FC<IHeroSectionProps> = ({name,openInvitation}) => {
           <div className="flex flex-col gap-none items-center ">
             <h1 className="text-base-orange font-higuen font-bold text-invite-title leading-none">Cheldi</h1>
             <h1 className="text-base-orange font-higuen font-bold text-invite-title leading-none">&</h1>
-            <div className="flex flex-col items-end">
-              <h1 className="text-base-orange font-higuen font-bold text-invite-title leading-none">Ng. Ema</h1>
-              <h2 className="text-base-font text-invite mt-1">30.12.2026</h2>
-            </div>
+            <h1 className="text-base-orange font-higuen font-bold text-invite-title leading-none">Ng. Ema</h1>
+            <h2 className="text-base-font text-invite mt-1">30.12.2026</h2>
           </div>
         </div>
         <div className="relative w-full flex-1 min-h-0 flex items-end justify-center -mt-6">

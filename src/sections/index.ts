@@ -3,6 +3,7 @@ import DateSection from "./DateSection"
 import QuotesSection from "./QuotesSection"
 import StorySection from "./StorySection"
 import TurutMengundangSection from "./TurutMengundangSection"
+import GallerySection from "./GallerySection"
 import CommentSection from "./CommentSection"
 import ThanksSection from "./ThanksSection"
 import WeddingGift from "./WeddingGift"
@@ -16,6 +17,7 @@ export {
   QuotesSection,
   StorySection,
   TurutMengundangSection,
+  GallerySection,
   CommentSection,
   ThanksSection,
   WeddingGift,

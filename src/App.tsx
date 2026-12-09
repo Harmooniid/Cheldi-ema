@@ -5,12 +5,12 @@ import {
   HeroSection,
   QuotesSection,
   TurutMengundangSection,
+  GallerySection,
   CommentSection,
   ThanksSection,
   WeddingGift,
   GreetingSection,
   CountdownSection,
-  FooterSection,
 } from "./sections"
 import {AlertCopy, FloatingMusic} from "./components"
 
@@ -50,6 +50,7 @@ const App = () => {
         />
         <TurutMengundangSection />
         <QuotesSection content="Pernikahan yang bahagia adalah menyatunya dua insan yang bersedia saling mengerti, memahami, dan saling memaafkan." />
+        <GallerySection />
         <CommentSection
           commentName={data.commentName}
           commentText={data.commentText}
@@ -62,7 +63,6 @@ const App = () => {
         <WeddingGift copyText={method.copyText} />
         <QuotesSection content="Seorang suami seharusnya bisa tampil di hadapan istrinya layaknya seorang bocah. Akan tetapi ketika sang istri membutuhkannya, maka ia harus tampil layaknya seorang lelaki perkasa. – Umar bin Khattab." />
         <ThanksSection />
-        <FooterSection />
         <AlertCopy show={data.show} />
       </div>
     )
