@@ -1,11 +1,9 @@
 import {useCallback, useEffect, useRef, useState} from "react"
-import {gallery1, gallery2, gallery3, gallery4} from "../assets"
+import {gallery1, gallery3} from "../assets"
 
 const GALLERY_PHOTOS = [
   {src: gallery1, alt: "Cheldi & Ng. Ema 1"},
-  {src: gallery2, alt: "Cheldi & Ng. Ema 2"},
-  {src: gallery3, alt: "Cheldi & Ng. Ema 3"},
-  {src: gallery4, alt: "Cheldi & Ng. Ema 4"},
+  {src: gallery3, alt: "Cheldi & Ng. Ema 2"},
 ]
 
 const TOTAL = GALLERY_PHOTOS.length

@@ -1,4 +1,4 @@
-import {useEffect, useMemo, useState} from "react"
+import {useEffect, useMemo, useRef, useState} from "react"
 
 interface IGuestItem {
   id: string
@@ -332,6 +332,11 @@ const GuestSharePage = () => {
   const [templateSavedPopup, setTemplateSavedPopup] = useState(false)
 
   const [toast, setToast] = useState<string | null>(null)
+  const [sentSnackbar, setSentSnackbar] = useState<{
+    id: string
+    name: string
+  } | null>(null)
+  const snackbarTimerRef = useRef<number | null>(null)
 
   const baseUrl = useMemo(() => {
     if (typeof window === "undefined") return "https://cheldi-ema.vercel.app"
@@ -532,28 +537,71 @@ const GuestSharePage = () => {
       .replace(/\{link\}/gi, link)
   }
 
+  const showSentSnackbar = (guest: IGuestItem) => {
+    setToast(null)
+    setSentSnackbar({id: guest.id, name: guest.name})
+    if (snackbarTimerRef.current) {
+      window.clearTimeout(snackbarTimerRef.current)
+    }
+    snackbarTimerRef.current = window.setTimeout(() => {
+      setSentSnackbar(null)
+    }, 5000)
+  }
+
+  const dismissSentSnackbar = () => {
+    if (snackbarTimerRef.current) {
+      window.clearTimeout(snackbarTimerRef.current)
+    }
+    setSentSnackbar(null)
+  }
+
+  const undoSentSnackbar = () => {
+    if (!sentSnackbar) return
+    const targetId = sentSnackbar.id
+    const targetName = sentSnackbar.name
+    dismissSentSnackbar()
+    setGuests((prev) =>
+      prev.map((item) =>
+        item.id === targetId ? {...item, sent: false} : item,
+      ),
+    )
+    triggerToast(`Status terkirim "${targetName}" dibatalkan`)
+  }
+
   const handleShareWA = (guest: IGuestItem) => {
     const message = buildMessage(guest)
     const waUrl = `https://wa.me/?text=${encodeURIComponent(message)}`
-    setGuests((prev) =>
-      prev.map((item) =>
-        item.id === guest.id ? {...item, sent: true} : item,
-      ),
-    )
+    if (!guest.sent) {
+      setGuests((prev) =>
+        prev.map((item) =>
+          item.id === guest.id ? {...item, sent: true} : item,
+        ),
+      )
+      showSentSnackbar(guest)
+    }
     window.open(waUrl, "_blank", "noopener,noreferrer")
   }
 
   const toggleSent = (id: string) => {
+    const target = guests.find((item) => item.id === id)
+    if (!target) return
+    const nextSent = !target.sent
     setGuests((prev) =>
       prev.map((item) =>
-        item.id === id ? {...item, sent: !item.sent} : item,
+        item.id === id ? {...item, sent: nextSent} : item,
       ),
     )
+    if (nextSent) {
+      showSentSnackbar(target)
+    } else if (sentSnackbar?.id === id) {
+      dismissSentSnackbar()
+    }
   }
 
   const confirmDelete = () => {
     if (!confirmDeleteGuest) return
     if (editingId === confirmDeleteGuest.id) cancelEditGuest()
+    if (sentSnackbar?.id === confirmDeleteGuest.id) dismissSentSnackbar()
     setGuests((prev) =>
       prev.filter((item) => item.id !== confirmDeleteGuest.id),
     )
@@ -563,14 +611,16 @@ const GuestSharePage = () => {
 
   const filteredGuests = useMemo(() => {
     const q = search.trim().toLowerCase()
-    return guests.filter((g) => {
-      if (filter === "sent" && !g.sent) return false
-      if (filter === "unsent" && g.sent) return false
-      if (q && !g.name.toLowerCase().includes(q) && !g.slug.includes(q)) {
-        return false
-      }
-      return true
-    })
+    return guests
+      .filter((g) => {
+        if (filter === "sent" && !g.sent) return false
+        if (filter === "unsent" && g.sent) return false
+        if (q && !g.name.toLowerCase().includes(q) && !g.slug.includes(q)) {
+          return false
+        }
+        return true
+      })
+      .sort((a, b) => Number(a.sent) - Number(b.sent))
   }, [guests, search, filter])
 
   return (
@@ -912,7 +962,7 @@ const GuestSharePage = () => {
                           onClick={() => toggleSent(guest.id)}
                           className="border border-base-font/15 text-base-font/70 bg-white hover:bg-gray-50 text-[10px] font-semibold py-2 px-2.5 rounded-lg transition"
                         >
-                          {guest.sent ? "Batal" : "Tandai"}
+                          {guest.sent ? "Batal" : "Terkirim"}
                         </button>
                       </div>
                     )}
@@ -1142,8 +1192,40 @@ const GuestSharePage = () => {
         </div>
       )}
 
+      {/* Snackbar Ditandai Terkirim (Bawah, Non-intrusif, Bisa Batal & Close) */}
+      {sentSnackbar && (
+        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-md">
+          <div className="bg-base-font text-white rounded-2xl px-4 py-3 shadow-xl flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0" />
+              <p className="text-xs leading-snug truncate">
+                <span className="font-bold">{sentSnackbar.name}</span> ditandai
+                terkirim
+              </p>
+            </div>
+            <div className="flex items-center gap-1.5 flex-shrink-0">
+              <button
+                type="button"
+                onClick={undoSentSnackbar}
+                className="text-xs font-bold text-amber-300 hover:text-amber-200 bg-white/10 hover:bg-white/15 px-2.5 py-1 rounded-lg transition"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                aria-label="Tutup notifikasi"
+                onClick={dismissSentSnackbar}
+                className="text-white/60 hover:text-white text-base leading-none px-1.5 py-0.5 rounded transition"
+              >
+                &times;
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Toast Notification (Copy / Info Ringan) */}
-      {toast && (
+      {toast && !sentSnackbar && (
         <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-base-font text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg">
           {toast}
         </div>

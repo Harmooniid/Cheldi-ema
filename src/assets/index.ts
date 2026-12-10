@@ -13,9 +13,7 @@ import backSound from "./lagu.mp3"
 import volumeUp from "./volume-up.webp"
 import volumeMute from "./volume.webp"
 import gallery1 from "./gallery-01.jpg"
-import gallery2 from "./gallery-02.jpg"
 import gallery3 from "./gallery-03.jpg"
-import gallery4 from "./gallery-04.jpg"
 
 export {
   flower1,
@@ -33,7 +31,5 @@ export {
   volumeMute,
   volumeUp,
   gallery1,
-  gallery2,
-  gallery3,
-  gallery4
+  gallery3
 }

@@ -10,6 +10,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
     <BrowserRouter>
       <Routes>
         <Route path="/kirim" element={<GuestSharePage />}></Route>
+        <Route path="/terkirim" element={<GuestSharePage />}></Route>
         <Route path="/:slug?" element={<App />}></Route>
         <Route path="/" element={<App />}></Route>
       </Routes>
